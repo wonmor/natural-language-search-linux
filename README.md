@@ -1,4 +1,4 @@
-# Ask Search
+# Natural Language Spotlight Search
 
 A pop-up search bar for GNOME that finds apps, files, settings and sums as you type, and understands
 plain language through [Claude Code](https://claude.com/claude-code).
@@ -22,8 +22,8 @@ plain language through [Claude Code](https://claude.com/claude-code).
 
 Needs GNOME 50, the GNOME file index (`localsearch` and `tinysparql`) and Claude Code, signed in.
 
-    git clone https://github.com/wonmor/ask-search
-    cd ask-search
+    git clone https://github.com/wonmor/natural-language-spotlight-search
+    cd natural-language-spotlight-search
     ./install.sh
 
 Then log out and back in. To use another shortcut or Claude model:
@@ -46,4 +46,5 @@ Then log out and back in. To use another shortcut or Claude model:
 Tested on Ubuntu 26.04 with GNOME 50 only. It finds what GNOME has indexed, which is normally your home
 folder, without hidden folders.
 
-This is an independent project, not affiliated with Anthropic, Google or GNOME. MIT licence.
+This is an independent project, not affiliated with Anthropic, Apple, Google or GNOME.
+Spotlight is a trademark of Apple Inc. MIT licence.
