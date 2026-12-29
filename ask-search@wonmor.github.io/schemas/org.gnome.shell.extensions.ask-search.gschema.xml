@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.ask-search" path="/org/gnome/shell/extensions/ask-search/">
+    <key name="shortcut" type="as">
+      <default>['&lt;Super&gt;slash']</default>
+      <summary>Shortcuts that open the search</summary>
+    </key>
+    <key name="model" type="s">
+      <default>'haiku'</default>
+      <summary>Claude model used to understand requests</summary>
+    </key>
+  </schema>
+</schemalist>

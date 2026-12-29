@@ -1,0 +1,34 @@
+/* Looks like the ChromeOS launcher: dark grey surface, pill search box, light blue accent */
+.ask-search {
+  font-family: "Google Sans", "Google Sans Flex", sans-serif;
+  background-color: #202124;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 10px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+  color: #e8eaed;
+}
+.ask-search-entry, .ask-search-entry:focus, .ask-search-entry:hover {
+  background-color: #303134;
+  border: none;
+  box-shadow: none;
+  border-radius: 24px;
+  min-height: 28px;
+  padding: 10px 18px;
+  font-size: 13pt;
+  color: #e8eaed;
+  caret-color: #8ab4f8;
+  selection-background-color: #8ab4f8;
+  selected-color: #202124;
+}
+.ask-search-entry StLabel.hint-text { color: #9aa0a6; }
+.ask-search-entry-icon { icon-size: 20px; color: #9aa0a6; padding: 0 12px 0 0; }
+.ask-search-list { padding: 8px 0 0 0; spacing: 2px; }
+.ask-search-row { border-radius: 16px; padding: 8px 14px; background-color: transparent; text-align: left; }
+.ask-search-row:hover { background-color: rgba(232, 234, 237, 0.06); }
+.ask-search-row:selected { background-color: rgba(138, 180, 248, 0.2); }
+.ask-search-icon { icon-size: 32px; margin-right: 14px; }
+.ask-search-symbol { icon-size: 20px; padding: 6px; border-radius: 16px; background-color: #3c4043; color: #e8eaed; }
+.ask-search-accent { background-color: #8ab4f8; color: #202124; }
+.ask-search-title { font-size: 11pt; color: #e8eaed; }
+.ask-search-note { font-size: 9pt; color: #9aa0a6; }
