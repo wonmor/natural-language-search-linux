@@ -202,7 +202,7 @@ export default class AskSearch extends Extension {
     _failed(e) {
         if (e.matches?.(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED) || !this._overlay)
             return;
-        console.warn(`[Ask Search] ${e.message}`);
+        console.warn(`[Natural Language Search] ${e.message}`);
         this._show([{icon: 'dialog-warning-symbolic', title: e.message, note: 'Something went wrong'}]);
     }
 

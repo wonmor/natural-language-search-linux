@@ -1,0 +1,57 @@
+name: natural-language-search-linux
+title: Natural Language Search
+base: core26
+version: "1.0.0"
+summary: Pop-up search for GNOME that understands plain language
+description: |
+  Finds apps, files, settings and sums as you type, and understands requests
+  in plain language through Claude Code, which is installed separately.
+
+  This snap adds an extension to the GNOME 50 desktop. After installing, run:
+
+      natural-language-search-linux on
+
+  then log out and back in, and press Super + /. After an update, run it again.
+  Before removing the snap, run: natural-language-search-linux off
+license: MIT
+website: https://github.com/wonmor/natural-language-search-linux
+source-code: https://github.com/wonmor/natural-language-search-linux
+contact: https://github.com/wonmor/natural-language-search-linux/issues
+issues: https://github.com/wonmor/natural-language-search-linux/issues
+grade: stable
+confinement: strict
+platforms:
+  amd64:
+  arm64:
+    build-on: [amd64, arm64]
+    build-for: [arm64]
+
+plugs:
+  # Only this extension's own folder
+  gnome-extension:
+    interface: personal-files
+    write:
+      - $HOME/.local/share/gnome-shell/extensions/ask-search@wonmor.github.io
+
+apps:
+  natural-language-search-linux:
+    command: bin/natural-language-search-snap
+    plugs: [gnome-extension, gsettings]
+
+parts:
+  extension:
+    plugin: dump
+    source: .
+    organize:
+      packaging/natural-language-search-snap: bin/natural-language-search-snap
+    stage-packages: [dconf-cli]
+    override-build: |
+      craftctl default
+      glib-compile-schemas --strict "$CRAFT_PART_INSTALL/ask-search@wonmor.github.io/schemas"
+    build-packages: [libglib2.0-dev-bin]
+    prime:
+      - ask-search@wonmor.github.io
+      - bin/natural-language-search-snap
+      - usr/bin/dconf
+      - usr/lib/*/lib*.so*
+      - LICENSE

@@ -1,8 +1,8 @@
 {
   "uuid": "ask-search@wonmor.github.io",
-  "name": "Natural Language Spotlight Search",
+  "name": "Natural Language Search",
   "description": "A pop-up search for apps, files, settings and sums that also understands plain language, using Claude Code.",
   "shell-version": ["50"],
   "settings-schema": "org.gnome.shell.extensions.ask-search",
-  "url": "https://github.com/wonmor/natural-language-spotlight-search"
+  "url": "https://github.com/wonmor/natural-language-search-linux"
 }

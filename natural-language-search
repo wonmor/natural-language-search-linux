@@ -1,0 +1,35 @@
+#!/bin/bash
+# Turn Natural Language Search on or off for your account, or change its shortcut.
+set -euo pipefail
+id=ask-search@wonmor.github.io; schema=org.gnome.shell.extensions.ask-search
+for d in "${XDG_DATA_HOME:-$HOME/.local/share}" "${SNAP:-}/usr/share" /usr/share; do
+  dir=$d/gnome-shell/extensions/$id; [ ! -f "$dir/metadata.json" ] || break
+done
+conf() { gsettings --schemadir "$dir/schemas" "$@"; }
+edit() { # add or remove this extension in GNOME's list
+  gsettings set org.gnome.shell enabled-extensions "$(python3 -c 'import ast, sys
+old = ast.literal_eval(sys.argv[1].replace("@as ", ""))
+new = [x for x in old if x != sys.argv[2]]
+print(new + [sys.argv[2]] if sys.argv[3] == "on" else new or "@as []")' "$(gsettings get org.gnome.shell enabled-extensions)" "$id" "$1")"
+}
+case ${1:-} in
+  on)
+    [ "$(id -u)" != 0 ] || { echo "Run this as yourself, without sudo." >&2; exit 1; }
+    edit on
+    command -v claude >/dev/null || [ -x ~/.local/bin/claude ] || echo "Plain-language search also needs Claude Code: https://claude.com/claude-code"
+    echo "On. Log out and back in, then press $(conf get $schema shortcut)";;
+  off) edit off; echo "Off.";;
+  shortcut)
+    if [ $# -gt 1 ]; then conf set $schema shortcut "['${2//\'/}']"; fi
+    conf get $schema shortcut;;
+  model)
+    if [ $# -gt 1 ]; then conf set $schema model "$2"; fi
+    conf get $schema model;;
+  *) cat <<'U'
+natural-language-search on                         turn it on for your account
+natural-language-search off                        turn it off
+natural-language-search shortcut '<Control>space'  change the shortcut
+natural-language-search model sonnet               change the Claude model
+U
+    [ -z "${1:-}" ] || [ "$1" = --help ] || exit 2;;
+esac

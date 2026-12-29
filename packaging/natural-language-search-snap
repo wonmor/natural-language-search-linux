@@ -1,0 +1,28 @@
+#!/bin/bash
+# The snap's command: puts the extension in your home folder and turns it on or off.
+set -euo pipefail
+id=ask-search@wonmor.github.io
+home=${SNAP_REAL_HOME:?}; dest=$home/.local/share/gnome-shell/extensions/$id
+export XDG_CONFIG_HOME=$home/.config LD_LIBRARY_PATH=$(echo "$SNAP"/usr/lib/*-linux-gnu*)
+dconf=$SNAP/usr/bin/dconf; list=/org/gnome/shell/enabled-extensions; own=/org/gnome/shell/extensions/ask-search
+allowed() {
+  snapctl is-connected gnome-extension && return
+  echo "First allow it to add the extension: sudo snap connect natural-language-search-linux:gnome-extension" >&2; exit 1
+}
+edit() { # rebuild GNOME's list without this extension, then add it at the end for "on"
+  local old new
+  old=$($dconf read "$list")
+  new=$(grep -o "'[^']*'" <<<"$old" | grep -vxF "'$id'" || true)
+  [ "$1" = off ] || new+="${new:+$'\n'}'$id'"
+  if [ -n "$new" ]; then new="[$(paste -sd, <<<"$new" | sed "s/','/', '/g")]"; else new="@as []"; fi
+  $dconf write "$list" "$new"
+}
+case ${1:-} in
+  on)
+    allowed; mkdir -p "$dest"; cp -r --no-preserve=ownership "$SNAP/$id/." "$dest/"; edit on
+    echo "On. Log out and back in, then press Super + /. Plain-language search also needs Claude Code: https://claude.com/claude-code";;
+  off) allowed; edit off; find "$dest" -mindepth 1 -delete 2>/dev/null || true; rmdir "$dest" 2>/dev/null || true; echo "Off, and removed from your home folder.";;
+  shortcut) [ $# -eq 2 ] || { echo "Example: shortcut '<Control>space'" >&2; exit 2; }; $dconf write $own/shortcut "['${2//\'/}']"; $dconf read $own/shortcut;;
+  model) [ $# -eq 2 ] || { echo "Example: model sonnet" >&2; exit 2; }; $dconf write $own/model "'${2//\'/}'"; $dconf read $own/model;;
+  *) echo "Usage: natural-language-search-linux on | off | shortcut '<Control>space' | model sonnet"; [ -z "${1:-}" ] || exit 2;;
+esac

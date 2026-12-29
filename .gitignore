@@ -1,1 +1,6 @@
 gschemas.compiled
+dist/
+*.snap
+parts/
+stage/
+prime/

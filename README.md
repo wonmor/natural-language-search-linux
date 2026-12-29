@@ -1,4 +1,4 @@
-# Natural Language Spotlight Search
+# Natural Language Search
 
 A pop-up search bar for GNOME that finds apps, files, settings and sums as you type, and understands
 plain language through [Claude Code](https://claude.com/claude-code).
@@ -20,17 +20,32 @@ plain language through [Claude Code](https://claude.com/claude-code).
 
 ## Install
 
-Needs GNOME 50, the GNOME file index (`localsearch` and `tinysparql`) and Claude Code, signed in.
+Needs Ubuntu with GNOME 50, and [Claude Code](https://claude.com/claude-code), signed in, for plain-language requests.
 
-    git clone https://github.com/wonmor/natural-language-spotlight-search
-    cd natural-language-spotlight-search
+### With apt
+
+    sudo install -d /etc/apt/keyrings
+    sudo curl -fsSLo /etc/apt/keyrings/natural-language-search.asc https://wonmor.github.io/natural-language-search-linux/key.asc
+    echo "deb [signed-by=/etc/apt/keyrings/natural-language-search.asc] https://wonmor.github.io/natural-language-search-linux stable main" | sudo tee /etc/apt/sources.list.d/natural-language-search.list
+    sudo apt update
+    sudo apt install natural-language-search-linux
+    natural-language-search on
+
+Updates then arrive with your other Ubuntu updates. This is the project's own package source, not Ubuntu's archive.
+
+### From source
+
+    git clone https://github.com/wonmor/natural-language-search-linux
+    cd natural-language-search-linux
     ./install.sh
 
-Then log out and back in. To use another shortcut or Claude model:
+Then log out and back in. To change the shortcut or Claude model (with the source version, run it as
+`./natural-language-search`):
 
-    S="gsettings --schemadir $HOME/.local/share/gnome-shell/extensions/ask-search@wonmor.github.io/schemas"
-    $S set org.gnome.shell.extensions.ask-search shortcut "['<Control>space']"
-    $S set org.gnome.shell.extensions.ask-search model sonnet
+    natural-language-search shortcut '<Control>space'
+    natural-language-search model sonnet
+
+To remove it: `natural-language-search off`, then `sudo apt remove natural-language-search-linux`.
 
 ## Privacy and safety
 
@@ -46,5 +61,4 @@ Then log out and back in. To use another shortcut or Claude model:
 Tested on Ubuntu 26.04 with GNOME 50 only. It finds what GNOME has indexed, which is normally your home
 folder, without hidden folders.
 
-This is an independent project, not affiliated with Anthropic, Apple, Google or GNOME.
-Spotlight is a trademark of Apple Inc. MIT licence.
+This is an independent project, not affiliated with Anthropic, Google or GNOME. MIT licence.

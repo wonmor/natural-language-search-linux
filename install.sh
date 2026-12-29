@@ -1,5 +1,5 @@
 #!/bin/bash
-# Install Natural Language Spotlight Search for the current user. Log out and back in afterwards.
+# Install Natural Language Search for the current user. Log out and back in afterwards.
 set -euo pipefail
 id=ask-search@wonmor.github.io; here=$(cd "$(dirname "$0")" && pwd)
 dest=${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions/$id
