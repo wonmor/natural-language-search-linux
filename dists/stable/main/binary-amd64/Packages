@@ -1,0 +1,20 @@
+Package: natural-language-search-linux
+Version: 1.0.0
+Architecture: all
+Maintainer: John Seong <35755386+wonmor@users.noreply.github.com>
+Installed-Size: 60
+Depends: gnome-shell (>= 50~), gnome-shell (<< 51~), libglib2.0-bin, tinysparql, localsearch, python3
+Filename: pool/natural-language-search-linux_1.0.0_all.deb
+Size: 13666
+MD5sum: 7c0da5456381d9d27523dd8a88e22786
+SHA1: af0b453f9c3a01ff92f7d4bc42ca282c6420b0db
+SHA256: 52e8392861db74f19db3f5c28bf41b73364f372ff0b9a46168c29618484400ac
+Section: gnome
+Priority: optional
+Homepage: https://github.com/wonmor/natural-language-search-linux
+Description: pop-up search for GNOME that understands plain language
+ Finds apps, files, settings and sums as you type. Requests in plain
+ language are understood through Claude Code, which is installed separately.
+ .
+ After installing, run: natural-language-search on
+

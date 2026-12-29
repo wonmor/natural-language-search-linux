@@ -1,0 +1,12 @@
+Origin: natural-language-search-linux
+Label: Natural Language Search
+Suite: stable
+Codename: stable
+Architectures: amd64 arm64
+Components: main
+Date: Tue, 29 Dec 2026 14:42:30 +0000
+SHA256:
+ af4eed37e67c1ec482878c6e4487e18c4110236073ec52f425324e9cb5370856 861 main/binary-amd64/Packages
+ d4a504cc53abec64fb38f07fbcc854293e4886dcd8b30fc3d0cabf46b35e90d3 560 main/binary-amd64/Packages.gz
+ af4eed37e67c1ec482878c6e4487e18c4110236073ec52f425324e9cb5370856 861 main/binary-arm64/Packages
+ d4a504cc53abec64fb38f07fbcc854293e4886dcd8b30fc3d0cabf46b35e90d3 560 main/binary-arm64/Packages.gz
